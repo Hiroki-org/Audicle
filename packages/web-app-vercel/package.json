@@ -89,7 +89,7 @@
     "tailwindcss": "^4",
     "ts-morph": "^28.0.0",
     "tsx": "^4.23.15",
-    "typescript": "~7.0.2"
+    "typescript": "~6.0.3"
   },
   "overrides": {
     "browserslist": "^4.29.3",
