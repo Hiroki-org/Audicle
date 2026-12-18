@@ -1,6 +1,6 @@
 # 📊 Audicle - Project Health Report
 
-Last Updated: 2026-12-11 23:43:10 JST (Auto-generated)
+Last Updated: 2026-12-18 13:57:15 JST (Auto-generated)
 
 This report focuses on the web-app-vercel package only.
 
@@ -24,8 +24,8 @@ This report focuses on the web-app-vercel package only.
 ## 📈 Repository Stats
 
 - ⭐ Stars: 1
-- 🐛 Open Issues: 9
-- 🔀 Open PRs: 2
+- 🐛 Open Issues: 12
+- 🔀 Open PRs: 5
 - 📝 Commits (30 days): 8
 
 ## 🚀 Recent CI/CD Runs
