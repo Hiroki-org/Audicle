@@ -17,6 +17,10 @@ updates:
       npm-dependencies:
         patterns:
           - "*"
+    ignore:
+      # @typescript-eslint / eslint-config-next currently require typescript <6.1.0
+      - dependency-name: "typescript"
+        versions: [">= 6.1.0"]
 
   # GitHub Actionsの監視
   - package-ecosystem: "github-actions"

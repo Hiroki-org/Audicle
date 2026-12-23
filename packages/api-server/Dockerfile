@@ -7,7 +7,7 @@ WORKDIR /app
 # Node.jsをインストール
 RUN apt-get update && apt-get install -y \
     curl \
-    && curl -fsSL https://deb.nodesource.com/setup_18.x | bash - \
+    && curl -fsSL https://deb.nodesource.com/setup_24.x | bash - \
     && apt-get install -y nodejs \
     && rm -rf /var/lib/apt/lists/*
 
@@ -16,8 +16,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Node.js依存関係をコピーしてインストール
-COPY package.json .
-RUN npm install
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 
 # アプリケーションファイルをコピー
 COPY main.py .
