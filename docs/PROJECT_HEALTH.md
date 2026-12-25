@@ -1,6 +1,6 @@
 # 📊 Audicle - Project Health Report
 
-Last Updated: 2026-12-18 13:57:15 JST (Auto-generated)
+Last Updated: 2026-12-25 14:36:45 JST (Auto-generated)
 
 This report focuses on the web-app-vercel package only.
 
@@ -17,16 +17,16 @@ This report focuses on the web-app-vercel package only.
 
 | Package | Version |
 |---------|---------|
-| Next.js | 16.5.0 |
+| Next.js | 16.5.3 |
 | React | 19.3.1 |
 | TypeScript | ~6.0.3 |
 
 ## 📈 Repository Stats
 
 - ⭐ Stars: 1
-- 🐛 Open Issues: 12
-- 🔀 Open PRs: 5
-- 📝 Commits (30 days): 8
+- 🐛 Open Issues: 8
+- 🔀 Open PRs: 1
+- 📝 Commits (30 days): 11
 
 ## 🚀 Recent CI/CD Runs
 
