@@ -40,6 +40,22 @@
     "tar": "7.5.21",
     "brace-expansion": "^2.1.6",
     "source-map-js": "^1.2.2",
-    "fast-uri": "^3.1.9"
+    "fast-uri": "^3.1.9",
+    "@jest/reporters": {
+      "glob": "^14.0.8"
+    },
+    "jest-config": {
+      "glob": "^14.0.8"
+    },
+    "jest-runtime": {
+      "glob": "^14.0.8"
+    },
+    "test-exclude": {
+      "glob": "^14.0.8",
+      "minimatch": "^11.0.19"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.19"
+    }
   }
 }
