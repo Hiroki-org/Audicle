@@ -48,7 +48,8 @@ describe('POST /api/playlists/bulk_update', () => {
     beforeEach(() => {
         jest.clearAllMocks()
         process.env.NEXT_PUBLIC_SUPABASE_URL = 'http://localhost:54321'
-        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'test-anon-key'
+        process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role-key'
+        delete process.env.SUPABASE_URL
         delete process.env.AUTH_ENV
         delete process.env.NEXT_PUBLIC_AUTH_ENV
 
@@ -67,8 +68,9 @@ describe('POST /api/playlists/bulk_update', () => {
     })
 
     afterEach(() => {
+        delete process.env.SUPABASE_URL
         delete process.env.NEXT_PUBLIC_SUPABASE_URL
-        delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+        delete process.env.SUPABASE_SERVICE_ROLE_KEY
         delete process.env.AUTH_ENV
         delete process.env.NEXT_PUBLIC_AUTH_ENV
     })

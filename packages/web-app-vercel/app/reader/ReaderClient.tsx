@@ -27,7 +27,7 @@ import { type DetectedLanguage } from "@/lib/languageDetector";
 import { selectVoiceModel } from "@/lib/voiceSelector";
 import { UserSettings, DEFAULT_SETTINGS } from "@/types/settings";
 import { createReaderUrl } from "@/lib/urlBuilder";
-import { getPlaylistSortKey } from "@/lib/playlist-utils";
+import { getPlaylistSortKey } from "@/lib/playlist-sort";
 
 function convertParagraphsToChunks(htmlContent: string): {
   chunks: Chunk[];

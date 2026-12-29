@@ -36,7 +36,8 @@ describe("/api/stats/article route", () => {
     process.env.TEST_EMAIL_HASH_SECRET = "test_secret";
     process.env.TEST_SESSION_TOKEN = "test_token";
     process.env.NEXT_PUBLIC_SUPABASE_URL = "http://localhost:54321";
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = "test-anon-key";
+    process.env.SUPABASE_SERVICE_ROLE_KEY = "test-service-role-key";
+    delete process.env.SUPABASE_URL;
     delete process.env.AUTH_ENV;
     delete process.env.NEXT_PUBLIC_AUTH_ENV;
   });

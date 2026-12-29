@@ -4,8 +4,10 @@ Supabase を使用した共有データベース設計
 
 ## 接続情報
 
-- URL: `NEXT_PUBLIC_SUPABASE_URL`
-- Anon Key: `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+サーバーサイド専用（全 `public` テーブルで RLS 有効、NextAuth 認証済みの API Route から `service_role` でアクセス）:
+
+- URL: `SUPABASE_URL`（または `NEXT_PUBLIC_SUPABASE_URL`）
+- Service Role Key: `SUPABASE_SERVICE_ROLE_KEY`（サーバー専用・クライアントへ公開しないこと）
 
 ## テーブル
 

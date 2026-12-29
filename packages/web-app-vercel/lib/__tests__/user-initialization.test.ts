@@ -29,7 +29,9 @@ describe('initializeNewUser', () => {
     jest.spyOn(console, 'error').mockImplementation(() => {});
     delete process.env.AUTH_ENV;
     delete process.env.NEXT_PUBLIC_AUTH_ENV;
+    delete process.env.SUPABASE_URL;
     delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+    delete process.env.SUPABASE_SERVICE_ROLE_KEY;
     delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   });
 
@@ -65,7 +67,7 @@ describe('initializeNewUser', () => {
   it('should keep test auth initialization local even when Supabase config is present', async () => {
     process.env.AUTH_ENV = 'test';
     process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co';
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'test-anon-key';
+    process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role-key';
     mockedGetOrCreateDefaultPlaylist.mockResolvedValue({ playlist: undefined });
 
     const result = await initializeNewUser(userId, userEmail);
@@ -78,7 +80,7 @@ describe('initializeNewUser', () => {
   it('should keep public test auth initialization local even when Supabase config is present', async () => {
     process.env.NEXT_PUBLIC_AUTH_ENV = 'test';
     process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co';
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'test-anon-key';
+    process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role-key';
     mockedGetOrCreateDefaultPlaylist.mockResolvedValue({ playlist: undefined });
 
     const result = await initializeNewUser(userId, userEmail);

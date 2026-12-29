@@ -111,6 +111,7 @@ p_cache_misses integer DEFAULT 0,
 p_is_fully_cached boolean DEFAULT false)
 RETURNS void
 LANGUAGE plpgsql
+SET search_path = public
 AS $$
 BEGIN
   INSERT INTO public.article_stats (
@@ -163,4 +164,29 @@ BEGIN
     p_cache_misses
   );
 END;
+$$;
+
+-- RLS有効化およびservice_role限定アクセス（本番環境と同一構成）
+DO $$
+DECLARE
+  tbl TEXT;
+BEGIN
+  FOREACH tbl IN ARRAY ARRAY[
+    'article_access_log',
+    'article_stats',
+    'articles',
+    'audio_cache_index',
+    'playlists',
+    'playlist_items',
+    'user_settings'
+  ]
+  LOOP
+    EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', tbl);
+    EXECUTE format('DROP POLICY IF EXISTS "Service role full access" ON public.%I', tbl);
+    EXECUTE format(
+      'CREATE POLICY "Service role full access" ON public.%I FOR ALL TO service_role USING (true) WITH CHECK (true)',
+      tbl
+    );
+  END LOOP;
+END
 $$;

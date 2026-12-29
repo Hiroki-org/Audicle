@@ -6,7 +6,7 @@ import { Play, ArrowUpDown } from "lucide-react";
 import { createReaderUrl } from "@/lib/urlBuilder";
 import { logger } from "@/lib/logger";
 import { STORAGE_KEYS } from "@/lib/constants";
-import { setPlaylistSortKey } from "@/lib/playlist-utils";
+import { setPlaylistSortKey } from "@/lib/playlist-sort";
 import { useConfirmDialog } from "@/components/ConfirmDialog";
 import { usePlaylistPlayback } from "@/contexts/PlaylistPlaybackContext";
 import {
