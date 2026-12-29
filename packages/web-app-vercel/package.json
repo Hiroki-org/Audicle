@@ -95,7 +95,33 @@
     "browserslist": "^4.29.3",
     "fast-xml-parser": "^5.7.3",
     "source-map-js": "^1.2.2",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "domutils": "^4.1.0",
+    "@jest/reporters": {
+      "glob": "^14.0.8"
+    },
+    "jest-config": {
+      "glob": "^14.0.8"
+    },
+    "jest-runtime": {
+      "glob": "^14.0.8"
+    },
+    "test-exclude": {
+      "glob": "^14.0.8",
+      "minimatch": "^11.0.19"
+    },
+    "eslint": {
+      "minimatch": "^11.0.19"
+    },
+    "@eslint/config-array": {
+      "minimatch": "^11.0.19"
+    },
+    "@ts-morph/common": {
+      "minimatch": "^11.0.19"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.19"
+    }
   },
   "engines": {
     "node": "24.x"
