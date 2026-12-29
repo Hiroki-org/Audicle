@@ -5,6 +5,12 @@ jest.mock('@supabase/supabase-js', () => ({
 }));
 
 const ORIGINAL_ENV = { ...process.env };
+const EXPECTED_SERVER_CLIENT_OPTIONS = {
+  auth: {
+    autoRefreshToken: false,
+    persistSession: false,
+  },
+};
 
 function restoreEnv() {
   for (const key of Object.keys(process.env)) {
@@ -21,7 +27,9 @@ describe('supabase client environment guard', () => {
     delete process.env.NEXT_PHASE;
     delete process.env.AUTH_ENV;
     delete process.env.NEXT_PUBLIC_AUTH_ENV;
+    delete process.env.SUPABASE_URL;
     delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+    delete process.env.SUPABASE_SERVICE_ROLE_KEY;
     delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   });
 
@@ -38,6 +46,17 @@ describe('supabase client environment guard', () => {
     expect(createClientMock).not.toHaveBeenCalled();
   });
 
+  it('rejects anon key alone without service role key in production runtime', () => {
+    process.env.NODE_ENV = 'production';
+    process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example-project.supabase.co';
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'anon-key';
+
+    expect(() => jest.isolateModules(() => require('../supabase'))).toThrow(
+      'Missing required Supabase environment variables in production',
+    );
+    expect(createClientMock).not.toHaveBeenCalled();
+  });
+
   it('allows production runtime without Supabase config when auth test mode is active', () => {
     process.env.NODE_ENV = 'production';
     process.env.AUTH_ENV = 'test';
@@ -46,7 +65,8 @@ describe('supabase client environment guard', () => {
 
     expect(createClientMock).toHaveBeenCalledWith(
       'https://example.supabase.co',
-      'build-time-placeholder-anon-key',
+      'build-time-placeholder-service-role-key',
+      EXPECTED_SERVER_CLIENT_OPTIONS,
     );
   });
 
@@ -58,20 +78,37 @@ describe('supabase client environment guard', () => {
 
     expect(createClientMock).toHaveBeenCalledWith(
       'https://example.supabase.co',
-      'build-time-placeholder-anon-key',
+      'build-time-placeholder-service-role-key',
+      EXPECTED_SERVER_CLIENT_OPTIONS,
     );
   });
 
-  it('uses configured Supabase credentials in production runtime', () => {
+  it('uses configured Supabase service role credentials in production runtime', () => {
     process.env.NODE_ENV = 'production';
     process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example-project.supabase.co';
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'anon-key';
+    process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-role-key';
 
     jest.isolateModules(() => require('../supabase'));
 
     expect(createClientMock).toHaveBeenCalledWith(
       'https://example-project.supabase.co',
-      'anon-key',
+      'service-role-key',
+      EXPECTED_SERVER_CLIENT_OPTIONS,
+    );
+  });
+
+  it('prefers SUPABASE_URL when both server and public URLs are configured', () => {
+    process.env.NODE_ENV = 'production';
+    process.env.SUPABASE_URL = 'https://server-project.supabase.co';
+    process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://public-project.supabase.co';
+    process.env.SUPABASE_SERVICE_ROLE_KEY = 'service-role-key';
+
+    jest.isolateModules(() => require('../supabase'));
+
+    expect(createClientMock).toHaveBeenCalledWith(
+      'https://server-project.supabase.co',
+      'service-role-key',
+      EXPECTED_SERVER_CLIENT_OPTIONS,
     );
   });
 });

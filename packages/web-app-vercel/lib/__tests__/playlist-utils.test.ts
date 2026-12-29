@@ -1,10 +1,12 @@
 // packages/web-app-vercel/lib/__tests__/playlist-utils.test.ts
 import { getOrCreateDefaultPlaylist } from '../playlist-utils';
+import { getPlaylistSortKey, setPlaylistSortKey } from '../playlist-sort';
 import * as supabaseLocal from '../supabaseLocal';
 import { supabase } from '../supabase';
 
+const ORIGINAL_SERVER_SUPABASE_URL = process.env.SUPABASE_URL;
 const ORIGINAL_SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const ORIGINAL_SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const ORIGINAL_SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const ORIGINAL_AUTH_ENV = process.env.AUTH_ENV;
 const ORIGINAL_NEXT_PUBLIC_AUTH_ENV = process.env.NEXT_PUBLIC_AUTH_ENV;
 
@@ -36,15 +38,20 @@ describe('getOrCreateDefaultPlaylist', () => {
     jest.clearAllMocks();
 
     // Restore env to avoid leaking state across tests/suites.
+    if (typeof ORIGINAL_SERVER_SUPABASE_URL === "string") {
+      process.env.SUPABASE_URL = ORIGINAL_SERVER_SUPABASE_URL;
+    } else {
+      delete process.env.SUPABASE_URL;
+    }
     if (typeof ORIGINAL_SUPABASE_URL === "string") {
       process.env.NEXT_PUBLIC_SUPABASE_URL = ORIGINAL_SUPABASE_URL;
     } else {
       delete process.env.NEXT_PUBLIC_SUPABASE_URL;
     }
-    if (typeof ORIGINAL_SUPABASE_ANON_KEY === "string") {
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = ORIGINAL_SUPABASE_ANON_KEY;
+    if (typeof ORIGINAL_SUPABASE_SERVICE_ROLE_KEY === "string") {
+      process.env.SUPABASE_SERVICE_ROLE_KEY = ORIGINAL_SUPABASE_SERVICE_ROLE_KEY;
     } else {
-      delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+      delete process.env.SUPABASE_SERVICE_ROLE_KEY;
     }
     if (typeof ORIGINAL_AUTH_ENV === "string") {
       process.env.AUTH_ENV = ORIGINAL_AUTH_ENV;
@@ -63,8 +70,10 @@ describe('getOrCreateDefaultPlaylist', () => {
 
     beforeEach(() => {
       // Ensure we always test the local fallback path, even if the host
-      // environment sets NEXT_PUBLIC_SUPABASE_URL.
+      // environment sets SUPABASE_URL / NEXT_PUBLIC_SUPABASE_URL.
+      delete process.env.SUPABASE_URL;
       delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+      delete process.env.SUPABASE_SERVICE_ROLE_KEY;
     });
 
     it('should return existing default playlist', async () => {
@@ -146,7 +155,7 @@ describe('getOrCreateDefaultPlaylist', () => {
     const userEmail = 'test@example.com';
     beforeEach(() => {
       process.env.NEXT_PUBLIC_SUPABASE_URL = 'http://test-supabase-url';
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'test-anon-key';
+      process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role-key';
       delete process.env.AUTH_ENV;
       delete process.env.NEXT_PUBLIC_AUTH_ENV;
     });
@@ -285,7 +294,7 @@ describe('getOrCreateDefaultPlaylist', () => {
     beforeEach(() => {
       process.env.AUTH_ENV = 'test';
       process.env.NEXT_PUBLIC_SUPABASE_URL = 'http://test-supabase-url';
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'test-anon-key';
+      process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role-key';
     });
 
     it('uses the local fallback instead of contacting Supabase', async () => {
@@ -310,5 +319,21 @@ describe('getOrCreateDefaultPlaylist', () => {
       expect(mockedSupabaseLocal.getPlaylistsForOwner).toHaveBeenCalledWith(userEmail);
       expect(mockedSupabase.from).not.toHaveBeenCalled();
     });
+  });
+});
+
+describe('playlist-sort localStorage helpers', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('defaults to position when no sort key is saved', () => {
+    expect(getPlaylistSortKey('playlist-1')).toBe('position');
+  });
+
+  it('persists and retrieves sort key per playlist', () => {
+    setPlaylistSortKey('playlist-1', 'title-desc');
+    expect(getPlaylistSortKey('playlist-1')).toBe('title-desc');
+    expect(getPlaylistSortKey('playlist-2')).toBe('position');
   });
 });
